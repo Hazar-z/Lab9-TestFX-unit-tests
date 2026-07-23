@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+      alignment="CENTER" spacing="10" prefWidth="300" prefHeight="180">
+    <Label text="Welcome to GCM System!" style="-fx-font-size: 16px;"/>
+</VBox>
