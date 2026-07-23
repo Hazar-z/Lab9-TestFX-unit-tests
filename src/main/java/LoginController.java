@@ -17,7 +17,6 @@ public class LoginController {
     @FXML
     private void handleClose() {
         Platform.exit();
-        System.exit(0);
     }
 
     @FXML

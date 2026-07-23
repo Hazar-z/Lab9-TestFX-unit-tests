@@ -15,10 +15,10 @@ public class UsersApp extends Application {
     private static Stage loginStage;
 
     public static ArrayList<User> loadUsersFromFile(String fileName) {
-        ArrayList<User> usersList = new ArrayList<>();
+        users = new ArrayList<>(); // <--- FIX: Store directly into static users list!
         File inputfile = new File(fileName);
         if (!inputfile.exists()) {
-            return usersList; // Return empty list if file isn't present during testing
+            return users;
         }
         try (Scanner reader = new Scanner(inputfile)) {
             while (reader.hasNextLine()) {
@@ -33,7 +33,7 @@ public class UsersApp extends Application {
                 }
                 try {
                     User user = new User(parts[0], parts[1]);
-                    usersList.add(user);
+                    users.add(user);
                 } catch (IllegalArgumentException e) {
                     System.err.println(line);
                     System.err.println(e.getMessage());
@@ -42,7 +42,7 @@ public class UsersApp extends Application {
         } catch (FileNotFoundException e) {
             System.err.println("Could not open users.txt");
         }
-        return usersList;
+        return users;
     }
 
     public static boolean isValidLogin(String username, String password) {
@@ -73,12 +73,11 @@ public class UsersApp extends Application {
 
     private static void closeApplication(WindowEvent event) {
         Platform.exit();
-        System.exit(0);
     }
 
     @Override
     public void start(Stage primaryStage) throws Exception {
-        users = loadUsersFromFile("users.txt");
+        loadUsersFromFile("users.txt");
         Parent root = FXMLLoader.load(getClass().getResource("Login.fxml"));
         Scene scene = new Scene(root, 360, 260);
         loginStage = primaryStage;
